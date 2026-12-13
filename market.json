@@ -1,7 +1,7 @@
 {
   "kind": "market",
   "schema_version": 1,
-  "last_updated": "2026-12-13T20:08:23+08:00",
+  "last_updated": "2026-12-13T20:11:27+08:00",
   "assets": [
     {
       "id": "gold",
@@ -75,8 +75,34 @@
     }
   ],
   "premium_monitor": {
-    "as_of": null,
-    "items": []
+    "as_of": "2026-12-13 20:11",
+    "items": [
+      {
+        "code": "513650",
+        "premium_pct": 9.98,
+        "basis": "腾讯 IOPV 2026-12-11"
+      },
+      {
+        "code": "159655",
+        "premium_pct": 10.2,
+        "basis": "腾讯 IOPV 2026-12-11"
+      },
+      {
+        "code": "159696",
+        "premium_pct": 19.22,
+        "basis": "腾讯 IOPV 2026-12-11"
+      },
+      {
+        "code": "513000",
+        "premium_pct": 3.2,
+        "basis": "腾讯 IOPV 2026-12-11"
+      },
+      {
+        "code": "159866",
+        "premium_pct": 2.89,
+        "basis": "腾讯 IOPV 2026-12-11"
+      }
+    ]
   },
   "valuations": {
     "items": [
@@ -90,6 +116,14 @@
         "source": "乐咕乐股（akshare），近10年分位为脚本计算",
         "is_placeholder": false,
         "dividend_yield_pct": 2.7
+      },
+      {
+        "id": "nikkei225",
+        "pe": 17.73,
+        "pb": 2.37,
+        "dividend_yield_pct": 1.81,
+        "data_date": "2026-12-11",
+        "source": "日经指数官网（per:Market Cap Basis；pbr:Market Cap Basis）"
       }
     ]
   },
@@ -150,63 +184,33 @@
     },
     {
       "item": "513650 溢价",
-      "source": "东方财富实时IOPV",
-      "ok": false,
-      "note": "HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np="
-    },
-    {
-      "item": "513650 溢价",
-      "source": "价格÷估值/净值",
-      "ok": false,
-      "note": "ValueError: 天天基金无数据"
+      "source": "腾讯行情IOPV",
+      "ok": true,
+      "note": ""
     },
     {
       "item": "159655 溢价",
-      "source": "东方财富实时IOPV",
-      "ok": false,
-      "note": "HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np="
-    },
-    {
-      "item": "159655 溢价",
-      "source": "价格÷估值/净值",
-      "ok": false,
-      "note": "ValueError: 天天基金无数据"
+      "source": "腾讯行情IOPV",
+      "ok": true,
+      "note": ""
     },
     {
       "item": "159696 溢价",
-      "source": "东方财富实时IOPV",
-      "ok": false,
-      "note": "HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np="
-    },
-    {
-      "item": "159696 溢价",
-      "source": "价格÷估值/净值",
-      "ok": false,
-      "note": "ValueError: 天天基金无数据"
+      "source": "腾讯行情IOPV",
+      "ok": true,
+      "note": ""
     },
     {
       "item": "513000 溢价",
-      "source": "东方财富实时IOPV",
-      "ok": false,
-      "note": "HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np="
-    },
-    {
-      "item": "513000 溢价",
-      "source": "价格÷估值/净值",
-      "ok": false,
-      "note": "ValueError: 天天基金无数据"
+      "source": "腾讯行情IOPV",
+      "ok": true,
+      "note": ""
     },
     {
       "item": "159866 溢价",
-      "source": "东方财富实时IOPV",
-      "ok": false,
-      "note": "HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np="
-    },
-    {
-      "item": "159866 溢价",
-      "source": "价格÷估值/净值",
-      "ok": false,
-      "note": "ValueError: 天天基金无数据"
+      "source": "腾讯行情IOPV",
+      "ok": true,
+      "note": ""
     },
     {
       "item": "csi300 阶梯行情",
@@ -247,9 +251,9 @@
     {
       "item": "日经225 估值",
       "source": "日经官网",
-      "ok": false,
-      "note": "ValueError: 页面结构变化，未解析到 PER/PBR"
+      "ok": true,
+      "note": ""
     }
   ],
-  "run_at": "2026-12-13T20:08:23+08:00"
+  "run_at": "2026-12-13T20:11:27+08:00"
 }
