@@ -1,7 +1,7 @@
 {
   "kind": "market",
   "schema_version": 1,
-  "last_updated": "2026-12-13T20:11:27+08:00",
+  "last_updated": "2026-12-13T22:07:28+08:00",
   "assets": [
     {
       "id": "gold",
@@ -9,6 +9,12 @@
         {
           "code": "518850",
           "price": 7.559,
+          "price_date": "2026-12-11",
+          "source": "腾讯行情"
+        },
+        {
+          "code": "518880",
+          "price": 7.473,
           "price_date": "2026-12-11",
           "source": "腾讯行情"
         }
@@ -46,6 +52,57 @@
           "source": "腾讯行情"
         }
       ]
+    },
+    {
+      "id": "ndx100",
+      "positions": [
+        {
+          "code": "159632",
+          "price": 2.253,
+          "price_date": "2026-12-11",
+          "source": "腾讯行情"
+        },
+        {
+          "code": "159659",
+          "price": 2.201,
+          "price_date": "2026-12-11",
+          "source": "腾讯行情"
+        }
+      ]
+    },
+    {
+      "id": "sp500",
+      "positions": [
+        {
+          "code": "513650",
+          "price": 1.873,
+          "price_date": "2026-12-11",
+          "source": "腾讯行情"
+        },
+        {
+          "code": "159655",
+          "price": 1.887,
+          "price_date": "2026-12-11",
+          "source": "腾讯行情"
+        }
+      ]
+    },
+    {
+      "id": "nikkei225",
+      "positions": [
+        {
+          "code": "513000",
+          "price": 1.945,
+          "price_date": "2026-12-11",
+          "source": "腾讯行情"
+        },
+        {
+          "code": "159866",
+          "price": 1.442,
+          "price_date": "2026-12-11",
+          "source": "腾讯行情"
+        }
+      ]
     }
   ],
   "off_plan": [
@@ -75,7 +132,7 @@
     }
   ],
   "premium_monitor": {
-    "as_of": "2026-12-13 20:11",
+    "as_of": "2026-12-13 22:07",
     "items": [
       {
         "code": "513650",
@@ -153,6 +210,24 @@
       "note": ""
     },
     {
+      "item": "159632 价格",
+      "source": "腾讯行情",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "159659 价格",
+      "source": "腾讯行情",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "518880 价格",
+      "source": "腾讯行情",
+      "ok": true,
+      "note": ""
+    },
+    {
       "item": "513650 价格",
       "source": "腾讯行情",
       "ok": true,
@@ -165,12 +240,6 @@
       "note": ""
     },
     {
-      "item": "159696 价格",
-      "source": "腾讯行情",
-      "ok": true,
-      "note": ""
-    },
-    {
       "item": "513000 价格",
       "source": "腾讯行情",
       "ok": true,
@@ -178,6 +247,12 @@
     },
     {
       "item": "159866 价格",
+      "source": "腾讯行情",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "159696 价格",
       "source": "腾讯行情",
       "ok": true,
       "note": ""
@@ -255,5 +330,5 @@
       "note": ""
     }
   ],
-  "run_at": "2026-12-13T20:11:27+08:00"
+  "run_at": "2026-12-13T22:07:28+08:00"
 }
