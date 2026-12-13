@@ -131,7 +131,10 @@ def tencent_quotes(symbols: list[str]) -> dict:
         if len(f) > 30 and to_float(f[3]):
             t = f[30]
             date = f"{t[0:4]}-{t[4:6]}-{t[6:8]}" if re.match(r"\d{8}", t) else (t[:10].replace("/", "-") if t else today())
-            out[m.group(1)] = {"price": to_float(f[3]), "prev_close": to_float(f[4]), "date": date}
+            q = {"price": to_float(f[3]), "prev_close": to_float(f[4]), "date": date}
+            if len(f) > 81 and "ETF" in f:  # 场内基金：77=溢价%，78=IOPV，81=最新净值
+                q.update(premium=to_float(f[77]), iopv=to_float(f[78]), nav=to_float(f[81]))
+            out[m.group(1)] = q
     if not out:
         raise ValueError("腾讯行情返回为空")
     return out
@@ -255,28 +258,79 @@ def fetch_etf_prices(codes: list[str]) -> dict:
     return out
 
 
+def sina_nav(code: str) -> tuple[float, str]:
+    r = get(f"https://hq.sinajs.cn/list=f_{code}", headers={"Referer": "https://finance.sina.com.cn/"})
+    m = re.search(r'="([^"]*)"', r.content.decode("gbk", errors="ignore"))
+    f = m.group(1).split(",") if m else []
+    if len(f) < 5 or not to_float(f[1]):
+        raise ValueError("新浪无净值")
+    return to_float(f[1]), f[4]
+
+
+def em_lsjz(code: str) -> tuple[float, str]:
+    r = get(f"https://api.fund.eastmoney.com/f10/lsjz?fundCode={code}&pageIndex=1&pageSize=1",
+            headers={"Referer": "https://fundf10.eastmoney.com/"})
+    row = r.json()["Data"]["LSJZList"][0]
+    return float(row["DWJZ"]), row["FSRQ"]
+
+
+def em_iopv(codes: list[str]) -> dict:
+    secids = ",".join(("1." if c[0] in "56" else "0.") + c for c in codes)
+    r = get(f"https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&secids={secids}&fields=f12,f2,f441",
+            headers={"Referer": "https://quote.eastmoney.com/"})
+    out = {}
+    for d in (r.json().get("data") or {}).get("diff") or []:
+        p, iopv = to_float(d.get("f2")), to_float(d.get("f441"))
+        if p and iopv:
+            out[str(d["f12"])] = (p, iopv)
+    if not out:
+        raise ValueError("东方财富无IOPV")
+    return out
+
+
 def fetch_premiums(codes: list[str], prices: dict) -> dict:
     out: dict = {}
+    syms = {c: cn_prefix(c) for c in codes}
+    tq, _ = guarded(lambda: tencent_quotes(list(syms.values())))
+    emq: dict = {}
+
     for c in codes:
-        def via_em(c=c):
-            s = em_spot()
-            if c in s and s[c]["premium"] is not None:
-                return {"premium_pct": round(s[c]["premium"], 2), "basis": "实时IOPV"}
+        def via_tencent(c=c):
+            q = (tq or {}).get(syms[c]) or {}
+            if q.get("price") and q.get("iopv"):
+                return {"premium_pct": round((q["price"] / q["iopv"] - 1) * 100, 2), "basis": f"腾讯 IOPV {q['date']}"}
             return None
 
-        def via_nav(c=c):
-            p = (prices.get(c) or {}).get("price")
+        def via_em(c=c):
+            if not emq:
+                emq.update(em_iopv(codes))
+            if c in emq:
+                p, iopv = emq[c]
+                return {"premium_pct": round((p / iopv - 1) * 100, 2), "basis": "东方财富 IOPV"}
+            return None
+
+        def via_nav(fn, label, c=c):
+            p = (prices.get(c) or {}).get("price") or ((tq or {}).get(syms[c]) or {}).get("price")
             if not p:
                 return None
-            g = fundgz(c)
-            ref, basis = to_float(g.get("gsz")), f"按天天基金估值 {str(g.get('gztime', ''))[:16]}"
-            if not ref:
-                ref, basis = to_float(g.get("dwjz")), f"按 {g.get('jzrq', '')} 净值估算"
-            if not ref:
-                return None
-            return {"premium_pct": round((p / ref - 1) * 100, 2), "basis": basis}
+            nav, d = fn(c)
+            return {"premium_pct": round((p / nav - 1) * 100, 2), "basis": f"按 {d} 净值估算（{label}）"}
 
-        v = first_ok(f"{c} 溢价", [("东方财富实时IOPV", via_em), ("价格÷估值/净值", via_nav)])
+        def via_fundgz(c=c):
+            p = (prices.get(c) or {}).get("price")
+            g = fundgz(c)
+            ref = to_float(g.get("gsz")) or to_float(g.get("dwjz"))
+            if not (p and ref):
+                return None
+            return {"premium_pct": round((p / ref - 1) * 100, 2), "basis": "按天天基金估值"}
+
+        v = first_ok(f"{c} 溢价", [
+            ("腾讯行情IOPV", via_tencent),
+            ("东方财富IOPV", via_em),
+            ("新浪净值", lambda c=c: via_nav(sina_nav, "新浪", c)),
+            ("东方财富净值", lambda c=c: via_nav(em_lsjz, "东方财富", c)),
+            ("天天基金", via_fundgz),
+        ])
         if v:
             out[c] = v
     return out
@@ -375,18 +429,34 @@ def fetch_csi300_val() -> Optional[dict]:
 def fetch_nikkei_val() -> Optional[dict]:
     def via_site():
         html = get("https://indexes.nikkei.co.jp/en/nkave/archives/summary").text
-        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+        cats = {}
+        for blk in re.split(r'class="measures-category"', html)[1:]:
+            t = re.search(r'list=(\w+)"', blk)
+            items = re.findall(r'class="label">([^<]+)</span>\s*<span class="value">([^<]+)</span>', blk)
+            if t and items:
+                cats[t.group(1).lower()] = [(a.strip(), b.strip()) for a, b in items]
 
-        def grab(label: str) -> Optional[float]:
-            m = re.search(label + r".{0,120}?Index Weight Basis\D{0,40}([0-9]+\.[0-9]+)", text, re.I)
-            return float(m.group(1)) if m else None
+        def pick(key: str) -> Optional[float]:
+            items = cats.get(key) or []
+            pref = [v for a, v in items if "index" in a.lower()] + [v for a, v in items]
+            for v in pref:
+                f = to_float(v.replace("%", "").replace(",", ""))
+                if f is not None:
+                    return f
+            return None
 
-        per, pbr, dy = grab("PER"), grab("PBR"), grab("Dividend Yield")
+        per, pbr, dy = pick("per"), pick("pbr"), pick("dividend")
         if per is None or pbr is None:
-            raise ValueError("页面结构变化，未解析到 PER/PBR")
-        d = re.search(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([A-Z][a-z]{2}) (\d{1,2}), (\d{4})", text)
-        date = dt.datetime.strptime(f"{d.group(2)} {d.group(3)} {d.group(4)}", "%b %d %Y").strftime("%Y-%m-%d") if d else today()
-        return {"pe": per, "pb": pbr, "dividend_yield_pct": dy, "data_date": date, "source": "日经指数官网（指数权重口径）"}
+            raise ValueError(f"未解析到 PER/PBR（找到 {list(cats)}）")
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+        d = re.search(r"([A-Z][a-z]{2})\.? (\d{1,2}), (\d{4})", text)
+        try:
+            date = dt.datetime.strptime(f"{d.group(1)} {d.group(2)} {d.group(3)}", "%b %d %Y").strftime("%Y-%m-%d")
+        except Exception:
+            date = today()
+        labels = "；".join(f"{k}:{a}" for k in ("per", "pbr") for a, _ in (cats.get(k) or [])[:1])
+        return {"pe": per, "pb": pbr, "dividend_yield_pct": dy, "data_date": date,
+                "source": f"日经指数官网（{labels}）"}
 
     return first_ok("日经225 估值", [("日经官网", via_site)])
 
