@@ -1,0 +1,16 @@
+{
+  "_说明": "只列要抓行情的代码，不含任何持仓数量或金额。asset_id / id 要和看板 data.json 里的一致。",
+  "etf_positions": [
+    { "asset_id": "gold", "code": "518850" },
+    { "asset_id": "csi300", "code": "510300" },
+    { "asset_id": "bond_short", "code": "159650" },
+    { "asset_id": "bond_5y", "code": "511010" }
+  ],
+  "premium": ["513650", "159655", "159696", "513000", "159866"],
+  "ladders": [
+    { "id": "csi300", "symbol": "000300", "kind": "index" },
+    { "id": "gold", "symbol": "518850", "kind": "etf" }
+  ],
+  "hk": [{ "id": "liauto", "code": "02015", "yahoo": "2015.HK" }],
+  "valuations": ["csi300", "nikkei225"]
+}

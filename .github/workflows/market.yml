@@ -1,0 +1,40 @@
+name: 更新行情
+
+on:
+  schedule:
+    # GitHub 用 UTC；实际开始时间常会晚 5–30 分钟
+    - cron: "0 6 * * 1-5"    # 北京时间 14:00，盘中看 QDII 溢价
+    - cron: "20 8 * * 1-5"   # 北京时间 16:20，A 股、港股收盘后
+  workflow_dispatch: {}      # 手机 GitHub App：Actions → 更新行情 → Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+      - name: 抓行情
+        env:
+          TZ: Asia/Shanghai
+        run: python fetch_market.py
+      - name: 提交 market.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add market.json
+          if git diff --cached --quiet; then echo "行情没有变化"; exit 0; fi
+          git commit -m "行情更新 $(TZ=Asia/Shanghai date '+%F %H:%M')"
+          git push
