@@ -2,9 +2,11 @@ name: 更新行情
 
 on:
   schedule:
-    # GitHub 用 UTC；实际开始时间常会晚 5–30 分钟
-    - cron: "0 6 * * 1-5"    # 北京时间 14:00，盘中看 QDII 溢价
-    - cron: "20 8 * * 1-5"   # 北京时间 16:20，A 股、港股收盘后
+    # GitHub 用 UTC；定时不保证准点，整点高峰更容易推迟或丢掉，所以避开整点
+    # 漏跑时由“看板行情同步”在 16:45 补跑（workflow_dispatch）并提醒
+    - cron: "7 6 * * 1-5"    # 北京时间 14:07，盘中看 QDII 溢价
+    - cron: "37 7 * * 1-5"   # 北京时间 15:37，A 股收盘后
+    - cron: "13 8 * * 1-5"   # 北京时间 16:13，港股收盘后
   workflow_dispatch: {}      # 手机 GitHub App：Actions → 更新行情 → Run workflow
 
 permissions:
