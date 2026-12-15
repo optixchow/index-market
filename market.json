@@ -1,7 +1,7 @@
 {
   "kind": "market",
   "schema_version": 1,
-  "last_updated": "2026-12-14T23:02:16+08:00",
+  "last_updated": "2026-12-15T09:10:51+08:00",
   "assets": [
     {
       "id": "gold",
@@ -9,13 +9,13 @@
         {
           "code": "518850",
           "price": 7.66,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         },
         {
           "code": "518880",
           "price": 7.574,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
       ]
@@ -26,7 +26,7 @@
         {
           "code": "510300",
           "price": 4.07,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
       ]
@@ -37,7 +37,7 @@
         {
           "code": "159650",
           "price": 108.054,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
       ]
@@ -48,7 +48,7 @@
         {
           "code": "511010",
           "price": 142.04,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
       ]
@@ -59,13 +59,13 @@
         {
           "code": "159632",
           "price": 2.305,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         },
         {
           "code": "159659",
           "price": 2.238,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
       ]
@@ -76,13 +76,13 @@
         {
           "code": "513650",
           "price": 1.9,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         },
         {
           "code": "159655",
           "price": 1.915,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
       ]
@@ -93,13 +93,13 @@
         {
           "code": "513000",
           "price": 1.973,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         },
         {
           "code": "159866",
           "price": 1.462,
-          "price_date": "2026-12-14",
+          "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
       ]
@@ -108,7 +108,7 @@
   "off_plan": [
     {
       "id": "liauto",
-      "hkdcny": 0.85388,
+      "hkdcny": 0.85563,
       "price_hkd": 45.6,
       "price_date": "2026-12-14"
     }
@@ -132,32 +132,32 @@
     }
   ],
   "premium_monitor": {
-    "as_of": "2026-12-14 23:02",
+    "as_of": "2026-12-15 09:10",
     "items": [
       {
         "code": "513650",
         "premium_pct": 11.2,
-        "basis": "腾讯 IOPV 2026-12-14"
+        "basis": "按 2026-12-11 净值估算（新浪）"
       },
       {
         "code": "159655",
-        "premium_pct": 11.4,
-        "basis": "腾讯 IOPV 2026-12-14"
+        "premium_pct": 11.39,
+        "basis": "按 2026-12-11 净值估算（新浪）"
       },
       {
         "code": "159696",
-        "premium_pct": 19.37,
-        "basis": "腾讯 IOPV 2026-12-14"
+        "premium_pct": 19.36,
+        "basis": "按 2026-12-11 净值估算（新浪）"
       },
       {
         "code": "513000",
         "premium_pct": 2.67,
-        "basis": "腾讯 IOPV 2026-12-14"
+        "basis": "按 2026-12-14 净值估算（新浪）"
       },
       {
         "code": "159866",
-        "premium_pct": 2.44,
-        "basis": "腾讯 IOPV 2026-12-14"
+        "premium_pct": 2.08,
+        "basis": "按 2026-12-14 净值估算（新浪）"
       }
     ]
   },
@@ -260,30 +260,90 @@
     {
       "item": "513650 溢价",
       "source": "腾讯行情IOPV",
+      "ok": false,
+      "note": "无数据"
+    },
+    {
+      "item": "513650 溢价",
+      "source": "东方财富IOPV",
+      "ok": false,
+      "note": "ValueError: 东方财富无IOPV"
+    },
+    {
+      "item": "513650 溢价",
+      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
     {
       "item": "159655 溢价",
       "source": "腾讯行情IOPV",
+      "ok": false,
+      "note": "无数据"
+    },
+    {
+      "item": "159655 溢价",
+      "source": "东方财富IOPV",
+      "ok": false,
+      "note": "ValueError: 东方财富无IOPV"
+    },
+    {
+      "item": "159655 溢价",
+      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
     {
       "item": "159696 溢价",
       "source": "腾讯行情IOPV",
+      "ok": false,
+      "note": "无数据"
+    },
+    {
+      "item": "159696 溢价",
+      "source": "东方财富IOPV",
+      "ok": false,
+      "note": "ValueError: 东方财富无IOPV"
+    },
+    {
+      "item": "159696 溢价",
+      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
     {
       "item": "513000 溢价",
       "source": "腾讯行情IOPV",
+      "ok": false,
+      "note": "无数据"
+    },
+    {
+      "item": "513000 溢价",
+      "source": "东方财富IOPV",
+      "ok": false,
+      "note": "HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/ulist.np/get?fltt=2&secids=1.5"
+    },
+    {
+      "item": "513000 溢价",
+      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
     {
       "item": "159866 溢价",
       "source": "腾讯行情IOPV",
+      "ok": false,
+      "note": "无数据"
+    },
+    {
+      "item": "159866 溢价",
+      "source": "东方财富IOPV",
+      "ok": false,
+      "note": "HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/ulist.np/get?fltt=2&secids=1.5"
+    },
+    {
+      "item": "159866 溢价",
+      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
@@ -330,5 +390,5 @@
       "note": ""
     }
   ],
-  "run_at": "2026-12-14T23:02:16+08:00"
+  "run_at": "2026-12-15T09:10:51+08:00"
 }
