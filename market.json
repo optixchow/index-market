@@ -1,20 +1,20 @@
 {
   "kind": "market",
   "schema_version": 1,
-  "last_updated": "2026-12-15T09:10:51+08:00",
+  "last_updated": "2026-12-15T13:15:38+08:00",
   "assets": [
     {
       "id": "gold",
       "positions": [
         {
           "code": "518850",
-          "price": 7.66,
+          "price": 7.669,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         },
         {
           "code": "518880",
-          "price": 7.574,
+          "price": 7.583,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
@@ -25,7 +25,7 @@
       "positions": [
         {
           "code": "510300",
-          "price": 4.07,
+          "price": 4.071,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
@@ -36,7 +36,7 @@
       "positions": [
         {
           "code": "159650",
-          "price": 108.054,
+          "price": 108.09,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
@@ -47,7 +47,7 @@
       "positions": [
         {
           "code": "511010",
-          "price": 142.04,
+          "price": 142.082,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
@@ -58,13 +58,13 @@
       "positions": [
         {
           "code": "159632",
-          "price": 2.305,
+          "price": 2.295,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         },
         {
           "code": "159659",
-          "price": 2.238,
+          "price": 2.23,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
@@ -75,7 +75,7 @@
       "positions": [
         {
           "code": "513650",
-          "price": 1.9,
+          "price": 1.896,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         },
@@ -92,13 +92,13 @@
       "positions": [
         {
           "code": "513000",
-          "price": 1.973,
+          "price": 1.96,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         },
         {
           "code": "159866",
-          "price": 1.462,
+          "price": 1.453,
           "price_date": "2026-12-15",
           "source": "腾讯行情"
         }
@@ -109,55 +109,55 @@
     {
       "id": "liauto",
       "hkdcny": 0.85563,
-      "price_hkd": 45.6,
-      "price_date": "2026-12-14"
+      "price_hkd": 45.98,
+      "price_date": "2026-12-15"
     }
   ],
   "dip_ladders": [
     {
       "id": "csi300",
-      "current": 3998.25,
+      "current": 3994.52,
       "high_52w": 5064.27,
       "high_52w_date": "2026-06-23",
-      "month_change_pct": -0.45,
-      "as_of": "2026-12-14"
+      "month_change_pct": 0.37,
+      "as_of": "2026-12-15"
     },
     {
       "id": "gold",
-      "current": 7.66,
+      "current": 7.67,
       "high_52w": 12.087,
       "high_52w_date": "2026-01-29",
-      "month_change_pct": -4.76,
-      "as_of": "2026-12-14"
+      "month_change_pct": -3.38,
+      "as_of": "2026-12-15"
     }
   ],
   "premium_monitor": {
-    "as_of": "2026-12-15 09:10",
+    "as_of": "2026-12-15 13:15",
     "items": [
       {
         "code": "513650",
-        "premium_pct": 11.2,
-        "basis": "按 2026-12-11 净值估算（新浪）"
+        "premium_pct": 12.32,
+        "basis": "腾讯 IOPV 2026-12-15"
       },
       {
         "code": "159655",
-        "premium_pct": 11.39,
-        "basis": "按 2026-12-11 净值估算（新浪）"
+        "premium_pct": 12.55,
+        "basis": "腾讯 IOPV 2026-12-15"
       },
       {
         "code": "159696",
-        "premium_pct": 19.36,
-        "basis": "按 2026-12-11 净值估算（新浪）"
+        "premium_pct": 20.52,
+        "basis": "腾讯 IOPV 2026-12-15"
       },
       {
         "code": "513000",
-        "premium_pct": 2.67,
-        "basis": "按 2026-12-14 净值估算（新浪）"
+        "premium_pct": 2.89,
+        "basis": "腾讯 IOPV 2026-12-15"
       },
       {
         "code": "159866",
-        "premium_pct": 2.08,
-        "basis": "按 2026-12-14 净值估算（新浪）"
+        "premium_pct": 2.35,
+        "basis": "腾讯 IOPV 2026-12-15"
       }
     ]
   },
@@ -260,90 +260,30 @@
     {
       "item": "513650 溢价",
       "source": "腾讯行情IOPV",
-      "ok": false,
-      "note": "无数据"
-    },
-    {
-      "item": "513650 溢价",
-      "source": "东方财富IOPV",
-      "ok": false,
-      "note": "ValueError: 东方财富无IOPV"
-    },
-    {
-      "item": "513650 溢价",
-      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
     {
       "item": "159655 溢价",
       "source": "腾讯行情IOPV",
-      "ok": false,
-      "note": "无数据"
-    },
-    {
-      "item": "159655 溢价",
-      "source": "东方财富IOPV",
-      "ok": false,
-      "note": "ValueError: 东方财富无IOPV"
-    },
-    {
-      "item": "159655 溢价",
-      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
     {
       "item": "159696 溢价",
       "source": "腾讯行情IOPV",
-      "ok": false,
-      "note": "无数据"
-    },
-    {
-      "item": "159696 溢价",
-      "source": "东方财富IOPV",
-      "ok": false,
-      "note": "ValueError: 东方财富无IOPV"
-    },
-    {
-      "item": "159696 溢价",
-      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
     {
       "item": "513000 溢价",
       "source": "腾讯行情IOPV",
-      "ok": false,
-      "note": "无数据"
-    },
-    {
-      "item": "513000 溢价",
-      "source": "东方财富IOPV",
-      "ok": false,
-      "note": "HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/ulist.np/get?fltt=2&secids=1.5"
-    },
-    {
-      "item": "513000 溢价",
-      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
     {
       "item": "159866 溢价",
       "source": "腾讯行情IOPV",
-      "ok": false,
-      "note": "无数据"
-    },
-    {
-      "item": "159866 溢价",
-      "source": "东方财富IOPV",
-      "ok": false,
-      "note": "HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/ulist.np/get?fltt=2&secids=1.5"
-    },
-    {
-      "item": "159866 溢价",
-      "source": "新浪净值",
       "ok": true,
       "note": ""
     },
@@ -390,5 +330,5 @@
       "note": ""
     }
   ],
-  "run_at": "2026-12-15T09:10:51+08:00"
+  "run_at": "2026-12-15T13:15:38+08:00"
 }
