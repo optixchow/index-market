@@ -1,7 +1,7 @@
 {
   "kind": "market",
   "schema_version": 1,
-  "last_updated": "2026-12-16T20:01:02+08:00",
+  "last_updated": "2026-12-17T01:03:28+08:00",
   "assets": [
     {
       "id": "gold",
@@ -124,15 +124,15 @@
     },
     {
       "id": "gold",
-      "current": 7.63,
+      "current": 7.633,
       "high_52w": 12.087,
       "high_52w_date": "2026-01-29",
-      "month_change_pct": -4.48,
+      "month_change_pct": -4.44,
       "as_of": "2026-12-16"
     }
   ],
   "premium_monitor": {
-    "as_of": "2026-12-16 20:00",
+    "as_of": "2026-12-17 01:03",
     "items": [
       {
         "code": "513650",
@@ -330,5 +330,5 @@
       "note": ""
     }
   ],
-  "run_at": "2026-12-16T20:01:02+08:00"
+  "run_at": "2026-12-17T01:03:28+08:00"
 }
