@@ -1,7 +1,7 @@
 {
   "kind": "market",
   "schema_version": 1,
-  "last_updated": "2026-12-18T17:19:51+08:00",
+  "last_updated": "2026-12-18T20:31:34+08:00",
   "assets": [
     {
       "id": "gold",
@@ -132,7 +132,7 @@
     }
   ],
   "premium_monitor": {
-    "as_of": "2026-12-18 17:19",
+    "as_of": "2026-12-18 20:31",
     "items": [
       {
         "code": "513650",
@@ -165,21 +165,21 @@
     "items": [
       {
         "id": "csi300",
-        "pe": 12.69,
+        "pe": 12.73,
         "pe_percentile": 53.6,
         "pb": 1.34,
         "pb_percentile": 17.6,
-        "data_date": "2026-12-17",
+        "data_date": "2026-12-18",
         "source": "乐咕乐股（akshare），近10年分位为脚本计算",
         "is_placeholder": false,
-        "dividend_yield_pct": 2.59
+        "dividend_yield_pct": 2.6
       },
       {
         "id": "nikkei225",
-        "pe": 18.41,
-        "pb": 2.46,
-        "dividend_yield_pct": 1.75,
-        "data_date": "2026-12-17",
+        "pe": 18.63,
+        "pb": 2.49,
+        "dividend_yield_pct": 1.73,
+        "data_date": "2026-12-18",
         "source": "日经指数官网（per:Market Cap Basis；pbr:Market Cap Basis）"
       }
     ]
@@ -326,9 +326,9 @@
     {
       "item": "日经225 估值",
       "source": "日经官网",
-      "ok": false,
-      "note": "ValueError: 未解析到 PER/PBR（找到 ['dividend', 'per', 'pbr', 'currency']）"
+      "ok": true,
+      "note": ""
     }
   ],
-  "run_at": "2026-12-18T17:19:51+08:00"
+  "run_at": "2026-12-18T20:31:34+08:00"
 }
