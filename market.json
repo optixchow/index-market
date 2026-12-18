@@ -1,21 +1,21 @@
 {
   "kind": "market",
   "schema_version": 1,
-  "last_updated": "2026-12-17T23:02:18+08:00",
+  "last_updated": "2026-12-18T17:19:51+08:00",
   "assets": [
     {
       "id": "gold",
       "positions": [
         {
           "code": "518850",
-          "price": 7.642,
-          "price_date": "2026-12-17",
+          "price": 7.609,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         },
         {
           "code": "518880",
-          "price": 7.557,
-          "price_date": "2026-12-17",
+          "price": 7.523,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         }
       ]
@@ -25,8 +25,8 @@
       "positions": [
         {
           "code": "510300",
-          "price": 4.069,
-          "price_date": "2026-12-17",
+          "price": 4.078,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         }
       ]
@@ -36,8 +36,8 @@
       "positions": [
         {
           "code": "159650",
-          "price": 108.072,
-          "price_date": "2026-12-17",
+          "price": 108.075,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         }
       ]
@@ -47,8 +47,8 @@
       "positions": [
         {
           "code": "511010",
-          "price": 142.14,
-          "price_date": "2026-12-17",
+          "price": 142.013,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         }
       ]
@@ -58,14 +58,14 @@
       "positions": [
         {
           "code": "159632",
-          "price": 2.333,
-          "price_date": "2026-12-17",
+          "price": 2.36,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         },
         {
           "code": "159659",
-          "price": 2.264,
-          "price_date": "2026-12-17",
+          "price": 2.291,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         }
       ]
@@ -75,14 +75,14 @@
       "positions": [
         {
           "code": "513650",
-          "price": 1.876,
-          "price_date": "2026-12-17",
+          "price": 1.882,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         },
         {
           "code": "159655",
-          "price": 1.896,
-          "price_date": "2026-12-17",
+          "price": 1.906,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         }
       ]
@@ -92,14 +92,14 @@
       "positions": [
         {
           "code": "513000",
-          "price": 2.04,
-          "price_date": "2026-12-17",
+          "price": 2.035,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         },
         {
           "code": "159866",
-          "price": 1.499,
-          "price_date": "2026-12-17",
+          "price": 1.508,
+          "price_date": "2026-12-18",
           "source": "腾讯行情"
         }
       ]
@@ -108,56 +108,56 @@
   "off_plan": [
     {
       "id": "liauto",
-      "hkdcny": 0.85661,
-      "price_hkd": 44.28,
-      "price_date": "2026-12-17"
+      "hkdcny": 0.85694,
+      "price_hkd": 44.46,
+      "price_date": "2026-12-18"
     }
   ],
   "dip_ladders": [
     {
       "id": "csi300",
-      "current": 3992.54,
+      "current": 3990.7,
       "high_52w": 5064.27,
       "high_52w_date": "2026-06-23",
-      "month_change_pct": 0.22,
-      "as_of": "2026-12-17"
+      "month_change_pct": 0.15,
+      "as_of": "2026-12-18"
     },
     {
       "id": "gold",
-      "current": 7.64,
+      "current": 7.61,
       "high_52w": 12.087,
       "high_52w_date": "2026-01-29",
-      "month_change_pct": -2.0,
-      "as_of": "2026-12-17"
+      "month_change_pct": -1.04,
+      "as_of": "2026-12-18"
     }
   ],
   "premium_monitor": {
-    "as_of": "2026-12-17 23:02",
+    "as_of": "2026-12-18 17:19",
     "items": [
       {
         "code": "513650",
-        "premium_pct": 11.28,
-        "basis": "腾讯 IOPV 2026-12-17"
+        "premium_pct": 8.15,
+        "basis": "腾讯 IOPV 2026-12-18"
       },
       {
         "code": "159655",
-        "premium_pct": 11.21,
-        "basis": "腾讯 IOPV 2026-12-17"
+        "premium_pct": 8.31,
+        "basis": "腾讯 IOPV 2026-12-18"
       },
       {
         "code": "159696",
-        "premium_pct": 20.73,
-        "basis": "腾讯 IOPV 2026-12-17"
+        "premium_pct": 16.94,
+        "basis": "腾讯 IOPV 2026-12-18"
       },
       {
         "code": "513000",
-        "premium_pct": 4.5,
-        "basis": "腾讯 IOPV 2026-12-17"
+        "premium_pct": 2.9,
+        "basis": "腾讯 IOPV 2026-12-18"
       },
       {
         "code": "159866",
-        "premium_pct": 3.11,
-        "basis": "腾讯 IOPV 2026-12-17"
+        "premium_pct": 2.09,
+        "basis": "腾讯 IOPV 2026-12-18"
       }
     ]
   },
@@ -326,9 +326,9 @@
     {
       "item": "日经225 估值",
       "source": "日经官网",
-      "ok": true,
-      "note": ""
+      "ok": false,
+      "note": "ValueError: 未解析到 PER/PBR（找到 ['dividend', 'per', 'pbr', 'currency']）"
     }
   ],
-  "run_at": "2026-12-17T23:02:18+08:00"
+  "run_at": "2026-12-18T17:19:51+08:00"
 }
