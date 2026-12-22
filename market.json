@@ -1,7 +1,7 @@
 {
   "kind": "market",
   "schema_version": 1,
-  "last_updated": "2026-12-22T19:14:50+08:00",
+  "last_updated": "2026-12-22T21:52:38+08:00",
   "assets": [
     {
       "id": "gold",
@@ -132,7 +132,7 @@
     }
   ],
   "premium_monitor": {
-    "as_of": "2026-12-22 19:14",
+    "as_of": "2026-12-22 21:52",
     "items": [
       {
         "code": "513650",
@@ -172,7 +172,7 @@
         "data_date": "2026-12-22",
         "source": "乐咕乐股（akshare），近10年分位为脚本计算",
         "is_placeholder": false,
-        "dividend_yield_pct": 2.6
+        "dividend_yield_pct": 2.62
       },
       {
         "id": "nikkei225",
@@ -330,5 +330,5 @@
       "note": ""
     }
   ],
-  "run_at": "2026-12-22T19:14:50+08:00"
+  "run_at": "2026-12-22T21:52:38+08:00"
 }
